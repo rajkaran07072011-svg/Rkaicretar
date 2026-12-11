@@ -106,9 +106,16 @@ button.b.alt{background:var(--field);color:var(--accent);border-color:var(--line
     <div class="row">
       <label for="ttsLang"><span data-i18n="tts_lang"></span>
         <select id="ttsLang"><option value="hi">हिन्दी</option><option value="en">English</option></select></label>
-      <label for="ttsVoice"><span data-i18n="tts_voice"></span>
-        <select id="ttsVoice"></select></label>
+      <label for="ttsGroup"><span data-i18n="tts_group"></span>
+        <select id="ttsGroup">
+          <option value="all" data-i18n="g_all"></option><option value="f" data-i18n="g_f"></option>
+          <option value="m" data-i18n="g_m"></option><option value="c" data-i18n="g_c"></option><option value="o" data-i18n="g_o"></option>
+        </select></label>
     </div>
+    <label for="ttsPreset"><span data-i18n="tts_preset"></span>
+      <select id="ttsPreset"></select></label>
+    <label for="ttsVoice"><span data-i18n="tts_voice"></span>
+      <select id="ttsVoice"></select></label>
     <div class="row">
       <label for="ttsRate"><span><span data-i18n="tts_rate"></span>: <span id="rateV">1.0</span>×</span>
         <input id="ttsRate" type="range" min="0.5" max="2" step="0.1" value="1"></label>
@@ -120,7 +127,9 @@ button.b.alt{background:var(--field);color:var(--accent);border-color:var(--line
       <button class="b alt" id="ttsPause" type="button" data-i18n="tts_pause"></button>
       <button class="b alt" id="ttsStop" type="button" data-i18n="tts_stop"></button>
     </div>
+    <p class="note" id="ttsUsing"></p>
     <p class="note" id="ttsNote"></p>
+    <p class="note" data-i18n="tts_dl"></p>
   </section>
 
   <!-- Background remover -->
@@ -143,7 +152,8 @@ button.b.alt{background:var(--field);color:var(--accent);border-color:var(--line
         <figure><figcaption data-i18n="bg_res"></figcaption><div class="chk" style="border-radius:10px"><img id="bgRes" alt=""></div></figure>
       </div>
       <div class="btns">
-        <button class="b" id="bgCopy" type="button" data-i18n="bg_copy"></button>
+        <button class="b" id="bgDl" type="button" data-i18n="bg_dl"></button>
+        <button class="b alt" id="bgCopy" type="button" data-i18n="bg_copy"></button>
       </div>
       <p class="note" data-i18n="bg_save"></p>
       <p class="note" id="bgMsg"></p>
@@ -224,7 +234,7 @@ button.b.alt{background:var(--field);color:var(--accent);border-color:var(--line
 var T={
  hi:{tag:"रोज़ के काम के छोटे औज़ार, एक ही जगह",
   tts_h:"टेक्स्ट से आवाज़",tts_s:"लिखा हुआ पाठ बोलकर सुनें। आवाज़ें आपके फ़ोन या ब्राउज़र पर निर्भर करती हैं।",
-  tts_text:"पाठ",tts_lang:"भाषा",tts_voice:"आवाज़",tts_rate:"गति",tts_pitch:"पिच",tts_play:"बोलें",tts_pause:"रोकें/जारी रखें",tts_stop:"बंद करें",
+  tts_group:"आवाज़ का प्रकार",tts_preset:"50 आवाज़ों में से चुनें",g_all:"सभी",g_f:"महिला",g_m:"पुरुष",g_c:"बच्चा",g_o:"बुज़ुर्ग",tts_auto:"अपने-आप (आवाज़ के हिसाब से)",tts_using:"इस्तेमाल हो रही डिवाइस आवाज़",tts_dl:"ध्यान दें: ये 50 आवाज़ें आपके डिवाइस की आवाज़ों की गति और पिच बदलकर बनी हैं, इसलिए असली सुर डिवाइस पर निर्भर है। ब्राउज़र की आवाज़ से ऑडियो फ़ाइल (MP3) सीधे डाउनलोड नहीं हो सकती। उसके लिए फ़ोन की स्क्रीन रिकॉर्डिंग (आवाज़ के साथ) इस्तेमाल करें।",bg_dl:"PNG डाउनलोड करें",tts_text:"पाठ",tts_lang:"भाषा",tts_voice:"आवाज़",tts_rate:"गति",tts_pitch:"पिच",tts_play:"बोलें",tts_pause:"रोकें/जारी रखें",tts_stop:"बंद करें",
   tts_def:"नमस्ते! यह औज़ार आपके लिखे हुए पाठ को बोलकर सुनाता है।",
   tts_novoice:"इस भाषा की आवाज़ इस डिवाइस पर नहीं मिली। डिवाइस की सेटिंग में वह भाषा जोड़ें, या दूसरी आवाज़ चुनें।",
   tts_unsup:"यह ब्राउज़र टेक्स्ट-टू-स्पीच को सपोर्ट नहीं करता।",
@@ -243,7 +253,7 @@ var T={
   ag_m1:"जन्म तिथि से",ag_m2:"उम्र लिखकर",ag_yrs:"उम्र (वर्ष)",ag_mos:"महीने (0-11)",ag_by:"जन्म वर्ष (लगभग)",ag_tm:"कुल महीने",ag_tw:"कुल सप्ताह",ag_th:"कुल घंटे",ag_tbad:"उम्र 0 से 120 वर्ष के बीच लिखें।",t_tts:"आवाज़",t_bg:"बैकग्राउंड हटाएँ",t_count:"शब्द गिनती",t_pass:"पासवर्ड",t_case:"केस",t_age:"उम्र"},
  en:{tag:"Small everyday tools, in one place",
   tts_h:"Text to speech",tts_s:"Listen to your text read aloud. Available voices depend on your phone or browser.",
-  tts_text:"Text",tts_lang:"Language",tts_voice:"Voice",tts_rate:"Speed",tts_pitch:"Pitch",tts_play:"Speak",tts_pause:"Pause/Resume",tts_stop:"Stop",
+  tts_group:"Voice type",tts_preset:"Pick from 50 voices",g_all:"All",g_f:"Female",g_m:"Male",g_c:"Child",g_o:"Elder",tts_auto:"Automatic (matches the voice)",tts_using:"Device voice in use",tts_dl:"Note: these 50 voices are made by changing the speed and pitch of your device\u2019s voices, so the real timbre depends on the device. The browser\u2019s built-in voice cannot be saved straight to an audio file (MP3). To keep the audio, use your phone\u2019s screen recorder with sound.",bg_dl:"Download PNG",tts_text:"Text",tts_lang:"Language",tts_voice:"Voice",tts_rate:"Speed",tts_pitch:"Pitch",tts_play:"Speak",tts_pause:"Pause/Resume",tts_stop:"Stop",
   tts_def:"Hello! This tool reads your text out loud.",
   tts_novoice:"No voice for this language was found on this device. Add the language in your device settings, or pick another voice.",
   tts_unsup:"This browser does not support text to speech.",
@@ -303,33 +313,79 @@ function copyText(txt,noteEl){
 }
 
 /* ---------- TTS ---------- */
-var voices=[];
-var synth=window.speechSynthesis;
+var voices=[],synth=window.speechSynthesis,PRE=[];
+function mk(g,gen,list,pf,rf){list.forEach(function(n,i){PRE.push({id:PRE.length,g:g,gen:gen,hi:n[0],en:n[1],pitch:Math.min(2,Math.max(.5,pf(i))),rate:Math.min(2,Math.max(.5,rf(i)))})})}
+mk("f","f",[["आरोही","Aarohi"],["मीरा","Meera"],["काव्या","Kavya"],["अनन्या","Ananya"],["प्रिया","Priya"],["सान्या","Sanya"],["इशिता","Ishita"],["राधिका","Radhika"],["नेहा","Neha"],["दिव्या","Divya"],["तारा","Tara"],["सिमरन","Simran"]],function(i){return 1.0+(i%4)*.07},function(i){return .95+(i%3)*.06});
+mk("m","m",[["आरव","Aarav"],["रोहन","Rohan"],["विक्रम","Vikram"],["अर्जुन","Arjun"],["कबीर","Kabir"],["राघव","Raghav"],["देव","Dev"],["यश","Yash"],["आदित्य","Aditya"],["करण","Karan"],["समीर","Sameer"],["निखिल","Nikhil"]],function(i){return .72+(i%4)*.08},function(i){return .92+(i%3)*.06});
+mk("c","f",[["परी","Pari"],["अन्वी","Anvi"],["मायरा","Myra"],["रिया","Riya"],["टिन्नी","Tinni"],["चिंकी","Chinki"]],function(i){return 1.6+(i%3)*.12},function(i){return 1.05+(i%2)*.08});
+mk("c","m",[["चिंटू","Chintu"],["बिट्टू","Bittu"],["गोलू","Golu"],["कान्हा","Kanha"],["मुन्ना","Munna"],["गुड्डू","Guddu"]],function(i){return 1.45+(i%3)*.12},function(i){return 1.05+(i%2)*.08});
+mk("o","f",[["दादी","Dadi"],["नानी","Nani"],["अम्मा","Amma"],["कमला","Kamla"],["सावित्री","Savitri"],["शांति","Shanti"],["लक्ष्मी","Lakshmi"]],function(i){return .82+(i%3)*.06},function(i){return .74+(i%3)*.04});
+mk("o","m",[["दादा","Dada"],["नाना","Nana"],["बाबूजी","Babuji"],["हरिहर","Harihar"],["मोहन","Mohan"],["शिवराम","Shivram"],["गोपाल","Gopal"]],function(i){return .55+(i%3)*.07},function(i){return .72+(i%3)*.04});
+var FRE=/female|woman|girl|heera|kalpana|swara|neerja|lekha|veena|priya|aditi|zira|samantha|karen|sara|google/i;
+var MRE=/male|man|hemant|madhur|prabhat|ravi|rishi|rajiv|david|mark|daniel|aaditya|kabir|guy/i;
+function genderOf(v){if(FRE.test(v.name))return "f";if(MRE.test(v.name))return "m";return ""}
+function langVoices(){
+  var want=$("ttsLang").value;
+  var l=voices.filter(function(v){return v.lang.toLowerCase().indexOf(want)===0});
+  return l;
+}
+function pickVoice(pr){
+  var l=langVoices();if(!l.length)l=voices;if(!l.length)return null;
+  var same=l.filter(function(v){return genderOf(v)===pr.gen});
+  var c=same.length?same:l;
+  return c[pr.id%c.length];
+}
+function curPreset(){return PRE[+$("ttsPreset").value]||PRE[0]}
+function updUsing(){
+  var el=$("ttsUsing"),dv=$("ttsVoice").value;
+  var v=dv==="auto"?pickVoice(curPreset()):voices[+dv];
+  el.textContent=v?tr("tts_using")+": "+v.name+" ("+v.lang+")":"";
+}
+function buildPresets(){
+  var sel=$("ttsPreset"),g=$("ttsGroup").value,old=sel.value;
+  sel.innerHTML="";
+  PRE.forEach(function(pr){
+    if(g!=="all"&&pr.g!==g)return;
+    var o=document.createElement("option");o.value=pr.id;
+    var a=lang==="hi"?pr.hi:pr.en,b=lang==="hi"?pr.en:pr.hi;
+    o.textContent=(pr.id+1)+". "+a+" ("+b+") \u00b7 "+tr("g_"+pr.g)+(pr.g==="c"||pr.g==="o"?" "+(pr.gen==="f"?"\u2640":"\u2642"):"");
+    sel.appendChild(o);
+  });
+  if(old&&sel.querySelector('option[value="'+old+'"]'))sel.value=old;
+}
 function fillVoices(){
-  var sel=$("ttsVoice"),note=$("ttsNote");
+  var note=$("ttsNote"),sel=$("ttsVoice");
+  buildPresets();
   if(!synth){note.textContent=tr("tts_unsup");note.className="note warn";return}
   voices=synth.getVoices();
-  var want=$("ttsLang").value;
-  var list=voices.filter(function(v){return v.lang.toLowerCase().indexOf(want)===0});
+  var keep=sel.value;
   sel.innerHTML="";
-  (list.length?list:voices).forEach(function(v){
-    var o=document.createElement("option");o.value=voices.indexOf(v);o.textContent=v.name+" ("+v.lang+")";sel.appendChild(o);
+  var o=document.createElement("option");o.value="auto";o.textContent=tr("tts_auto");sel.appendChild(o);
+  var l=langVoices();
+  (l.length?l:voices).forEach(function(v){
+    var o2=document.createElement("option");o2.value=voices.indexOf(v);o2.textContent=v.name+" ("+v.lang+")";sel.appendChild(o2);
   });
-  note.textContent=list.length?"":tr("tts_novoice");
-  note.className=list.length?"note":"note warn";
+  if(keep&&sel.querySelector('option[value="'+keep+'"]'))sel.value=keep;
+  note.textContent=l.length?"":tr("tts_novoice");
+  note.className=l.length?"note":"note warn";
+  updUsing();
 }
 if(synth){synth.onvoiceschanged=fillVoices}
-$("ttsLang").onchange=function(){this.dataset.touched=1;fillVoices()};
+$("ttsLang").onchange=function(){this.dataset.touched=1;$("ttsVoice").value="auto";fillVoices()};
+$("ttsGroup").onchange=function(){buildPresets();updUsing()};
+$("ttsPreset").onchange=updUsing;
+$("ttsVoice").onchange=updUsing;
 $("ttsText").oninput=function(){this.dataset.touched=1};
 $("ttsRate").oninput=function(){$("rateV").textContent=(+this.value).toFixed(1)};
 $("ttsPitch").oninput=function(){$("pitchV").textContent=(+this.value).toFixed(1)};
 $("ttsPlay").onclick=function(){
   if(!synth)return;
   synth.cancel();
-  var u=new SpeechSynthesisUtterance($("ttsText").value);
-  var v=voices[+$("ttsVoice").value];
+  var pr=curPreset(),u=new SpeechSynthesisUtterance($("ttsText").value);
+  var dv=$("ttsVoice").value,v=dv==="auto"?pickVoice(pr):voices[+dv];
   if(v){u.voice=v;u.lang=v.lang}else{u.lang=$("ttsLang").value==="hi"?"hi-IN":"en-IN"}
-  u.rate=+$("ttsRate").value;u.pitch=+$("ttsPitch").value;
+  u.rate=Math.min(2,Math.max(.3,pr.rate*(+$("ttsRate").value)));
+  u.pitch=Math.min(2,Math.max(.1,pr.pitch*(+$("ttsPitch").value)));
   synth.speak(u);
 };
 $("ttsPause").onclick=function(){if(!synth)return;if(synth.paused)synth.resume();else synth.pause()};
@@ -395,6 +451,14 @@ function doBG(){
   work.width=w;work.height=h;wctx.putImageData(out,0,0);
   $("bgRes").src=work.toDataURL("image/png");
 }
+$("bgDl").onclick=function(){
+  if(!src)return;
+  work.toBlob(function(b){
+    var u=URL.createObjectURL(b),a=document.createElement("a");
+    a.href=u;a.download="background-removed.png";document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(u)},4000);
+  },"image/png");
+};
 $("bgCopy").onclick=function(){
   var m=$("bgMsg");m.className="note";
   try{
