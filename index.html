@@ -132,6 +132,35 @@ button.b.alt{background:var(--field);color:var(--accent);border-color:var(--line
     <p class="note" data-i18n="tts_dl"></p>
   </section>
 
+  <!-- Robot voice (English, downloadable) -->
+  <section class="panel" id="p-robot" hidden>
+    <h2 data-i18n="rb_h"></h2>
+    <p class="sub" data-i18n="rb_s"></p>
+    <label for="rbText"><span data-i18n="rb_text"></span>
+      <textarea id="rbText">Hello! This is a robot voice test. You can generate this voice and download it.</textarea></label>
+    <div class="row">
+      <label for="rbGroup"><span data-i18n="tts_group"></span>
+        <select id="rbGroup">
+          <option value="all" data-i18n="g_all"></option><option value="f" data-i18n="g_f"></option>
+          <option value="m" data-i18n="g_m"></option><option value="c" data-i18n="g_c"></option><option value="o" data-i18n="g_o"></option>
+        </select></label>
+      <label for="rbPreset"><span data-i18n="tts_preset"></span>
+        <select id="rbPreset"></select></label>
+    </div>
+    <div class="row">
+      <label for="rbSpeed"><span><span data-i18n="tts_rate"></span>: <span id="rbSpeedV">1.0</span>×</span>
+        <input id="rbSpeed" type="range" min="0.6" max="1.6" step="0.1" value="1"></label>
+      <label for="rbPitch"><span><span data-i18n="tts_pitch"></span>: <span id="rbPitchV">0</span></span>
+        <input id="rbPitch" type="range" min="-20" max="20" step="2" value="0"></label>
+    </div>
+    <div class="btns">
+      <button class="b" id="rbGen" type="button" data-i18n="rb_gen"></button>
+      <button class="b alt" id="rbDl" type="button" data-i18n="rb_dl" hidden></button>
+    </div>
+    <audio id="rbAudio" controls hidden style="width:100%"></audio>
+    <p class="note" id="rbNote"></p>
+  </section>
+
   <!-- Background remover -->
   <section class="panel" id="p-bg" hidden>
     <h2 data-i18n="bg_h"></h2>
@@ -234,7 +263,7 @@ button.b.alt{background:var(--field);color:var(--accent);border-color:var(--line
 var T={
  hi:{tag:"रोज़ के काम के छोटे औज़ार, एक ही जगह",
   tts_h:"टेक्स्ट से आवाज़",tts_s:"लिखा हुआ पाठ बोलकर सुनें। आवाज़ें आपके फ़ोन या ब्राउज़र पर निर्भर करती हैं।",
-  tts_group:"आवाज़ का प्रकार",tts_preset:"50 आवाज़ों में से चुनें",g_all:"सभी",g_f:"महिला",g_m:"पुरुष",g_c:"बच्चा",g_o:"बुज़ुर्ग",tts_auto:"अपने-आप (आवाज़ के हिसाब से)",tts_using:"इस्तेमाल हो रही डिवाइस आवाज़",tts_dl:"ध्यान दें: ये 50 आवाज़ें आपके डिवाइस की आवाज़ों की गति और पिच बदलकर बनी हैं, इसलिए असली सुर डिवाइस पर निर्भर है। ब्राउज़र की आवाज़ से ऑडियो फ़ाइल (MP3) सीधे डाउनलोड नहीं हो सकती। उसके लिए फ़ोन की स्क्रीन रिकॉर्डिंग (आवाज़ के साथ) इस्तेमाल करें।",bg_dl:"PNG डाउनलोड करें",tts_text:"पाठ",tts_lang:"भाषा",tts_voice:"आवाज़",tts_rate:"गति",tts_pitch:"पिच",tts_play:"बोलें",tts_pause:"रोकें/जारी रखें",tts_stop:"बंद करें",
+  tts_group:"आवाज़ का प्रकार",tts_preset:"50 आवाज़ों में से चुनें",g_all:"सभी",g_f:"महिला",g_m:"पुरुष",g_c:"बच्चा",g_o:"बुज़ुर्ग",tts_auto:"अपने-आप (आवाज़ के हिसाब से)",tts_using:"इस्तेमाल हो रही डिवाइस आवाज़",tts_dl:"ध्यान दें: ये 50 आवाज़ें आपके डिवाइस की आवाज़ों की गति और पिच बदलकर बनी हैं, इसलिए असली सुर डिवाइस पर निर्भर है। ब्राउज़र की आवाज़ से ऑडियो फ़ाइल (MP3) सीधे डाउनलोड नहीं हो सकती। उसके लिए फ़ोन की स्क्रीन रिकॉर्डिंग (आवाज़ के साथ) इस्तेमाल करें।",bg_dl:"PNG डाउनलोड करें",rb_h:"रोबोट आवाज़ (डाउनलोड के साथ)",rb_s:"50 अलग आवाज़ें बनाएँ और WAV फ़ाइल डाउनलोड करें। यह सिर्फ़ अंग्रेज़ी पढ़ता है और आवाज़ रोबोट जैसी होती है।",rb_text:"अंग्रेज़ी पाठ",rb_gen:"आवाज़ बनाएँ",rb_dl:"WAV डाउनलोड करें",rb_busy:"आवाज़ बन रही है…",rb_ok:"आवाज़ तैयार है। सुनें या डाउनलोड करें।",rb_fail:"आवाज़ बनाने वाली लाइब्रेरी लोड नहीं हो सकी। इंटरनेट जाँचें और पेज को अपनी साइट पर खोलकर दोबारा कोशिश करें।",rb_empty:"पहले अंग्रेज़ी में कुछ लिखें।",rb_err:"आवाज़ नहीं बन सकी।",t_robot:"रोबोट आवाज़",tts_text:"पाठ",tts_lang:"भाषा",tts_voice:"आवाज़",tts_rate:"गति",tts_pitch:"पिच",tts_play:"बोलें",tts_pause:"रोकें/जारी रखें",tts_stop:"बंद करें",
   tts_def:"नमस्ते! यह औज़ार आपके लिखे हुए पाठ को बोलकर सुनाता है।",
   tts_novoice:"इस भाषा की आवाज़ इस डिवाइस पर नहीं मिली। डिवाइस की सेटिंग में वह भाषा जोड़ें, या दूसरी आवाज़ चुनें।",
   tts_unsup:"यह ब्राउज़र टेक्स्ट-टू-स्पीच को सपोर्ट नहीं करता।",
@@ -253,7 +282,7 @@ var T={
   ag_m1:"जन्म तिथि से",ag_m2:"उम्र लिखकर",ag_yrs:"उम्र (वर्ष)",ag_mos:"महीने (0-11)",ag_by:"जन्म वर्ष (लगभग)",ag_tm:"कुल महीने",ag_tw:"कुल सप्ताह",ag_th:"कुल घंटे",ag_tbad:"उम्र 0 से 120 वर्ष के बीच लिखें।",t_tts:"आवाज़",t_bg:"बैकग्राउंड हटाएँ",t_count:"शब्द गिनती",t_pass:"पासवर्ड",t_case:"केस",t_age:"उम्र"},
  en:{tag:"Small everyday tools, in one place",
   tts_h:"Text to speech",tts_s:"Listen to your text read aloud. Available voices depend on your phone or browser.",
-  tts_group:"Voice type",tts_preset:"Pick from 50 voices",g_all:"All",g_f:"Female",g_m:"Male",g_c:"Child",g_o:"Elder",tts_auto:"Automatic (matches the voice)",tts_using:"Device voice in use",tts_dl:"Note: these 50 voices are made by changing the speed and pitch of your device\u2019s voices, so the real timbre depends on the device. The browser\u2019s built-in voice cannot be saved straight to an audio file (MP3). To keep the audio, use your phone\u2019s screen recorder with sound.",bg_dl:"Download PNG",tts_text:"Text",tts_lang:"Language",tts_voice:"Voice",tts_rate:"Speed",tts_pitch:"Pitch",tts_play:"Speak",tts_pause:"Pause/Resume",tts_stop:"Stop",
+  tts_group:"Voice type",tts_preset:"Pick from 50 voices",g_all:"All",g_f:"Female",g_m:"Male",g_c:"Child",g_o:"Elder",tts_auto:"Automatic (matches the voice)",tts_using:"Device voice in use",tts_dl:"Note: these 50 voices are made by changing the speed and pitch of your device\u2019s voices, so the real timbre depends on the device. The browser\u2019s built-in voice cannot be saved straight to an audio file (MP3). To keep the audio, use your phone\u2019s screen recorder with sound.",bg_dl:"Download PNG",rb_h:"Robot voice (with download)",rb_s:"Generate one of 50 voices and download it as a WAV file. English text only, and the voice sounds robotic.",rb_text:"English text",rb_gen:"Generate voice",rb_dl:"Download WAV",rb_busy:"Generating voice…",rb_ok:"Voice is ready. Play it or download it.",rb_fail:"The voice library could not be loaded. Check your internet and try again from your own site.",rb_empty:"Write some English text first.",rb_err:"The voice could not be generated.",t_robot:"Robot voice",tts_text:"Text",tts_lang:"Language",tts_voice:"Voice",tts_rate:"Speed",tts_pitch:"Pitch",tts_play:"Speak",tts_pause:"Pause/Resume",tts_stop:"Stop",
   tts_def:"Hello! This tool reads your text out loud.",
   tts_novoice:"No voice for this language was found on this device. Add the language in your device settings, or pick another voice.",
   tts_unsup:"This browser does not support text to speech.",
@@ -272,7 +301,7 @@ var T={
   ag_m1:"From birth date",ag_m2:"Type my age",ag_yrs:"Age (years)",ag_mos:"Months (0-11)",ag_by:"Birth year (approx.)",ag_tm:"Total months",ag_tw:"Total weeks",ag_th:"Total hours",ag_tbad:"Enter an age between 0 and 120 years.",t_tts:"Speech",t_bg:"Remove background",t_count:"Word count",t_pass:"Password",t_case:"Case",t_age:"Age"}
 };
 var lang="hi",tool="tts";
-var ids=["tts","bg","count","pass","case","age"];
+var ids=["tts","robot","bg","count","pass","case","age"];
 var $=function(i){return document.getElementById(i)};
 function tr(k){return T[lang][k]||k}
 
@@ -283,7 +312,7 @@ function applyLang(){
   buildTabs();
   if(!$("ttsText").dataset.touched){$("ttsText").value=tr("tts_def")}
   var ttsl=$("ttsLang"); if(!ttsl.dataset.touched){ttsl.value=lang}
-  fillVoices(); renderPass(true); renderAge(); renderWC();
+  fillVoices(); buildRb(); renderPass(true); renderAge(); renderWC();
   try{localStorage.setItem("aujaar-lang",lang)}catch(e){}
 }
 function buildTabs(){
@@ -316,11 +345,19 @@ function copyText(txt,noteEl){
 var voices=[],synth=window.speechSynthesis,PRE=[];
 function mk(g,gen,list,pf,rf){list.forEach(function(n,i){PRE.push({id:PRE.length,g:g,gen:gen,hi:n[0],en:n[1],pitch:Math.min(2,Math.max(.5,pf(i))),rate:Math.min(2,Math.max(.5,rf(i)))})})}
 mk("f","f",[["आरोही","Aarohi"],["मीरा","Meera"],["काव्या","Kavya"],["अनन्या","Ananya"],["प्रिया","Priya"],["सान्या","Sanya"],["इशिता","Ishita"],["राधिका","Radhika"],["नेहा","Neha"],["दिव्या","Divya"],["तारा","Tara"],["सिमरन","Simran"]],function(i){return 1.0+(i%4)*.07},function(i){return .95+(i%3)*.06});
-mk("m","m",[["आरव","Aarav"],["रोहन","Rohan"],["विक्रम","Vikram"],["अर्जुन","Arjun"],["कबीर","Kabir"],["राघव","Raghav"],["देव","Dev"],["यश","Yash"],["आदित्य","Aditya"],["करण","Karan"],["समीर","Sameer"],["निखिल","Nikhil"]],function(i){return .72+(i%4)*.08},function(i){return .92+(i%3)*.06});
-mk("c","f",[["परी","Pari"],["अन्वी","Anvi"],["मायरा","Myra"],["रिया","Riya"],["टिन्नी","Tinni"],["चिंकी","Chinki"]],function(i){return 1.6+(i%3)*.12},function(i){return 1.05+(i%2)*.08});
-mk("c","m",[["चिंटू","Chintu"],["बिट्टू","Bittu"],["गोलू","Golu"],["कान्हा","Kanha"],["मुन्ना","Munna"],["गुड्डू","Guddu"]],function(i){return 1.45+(i%3)*.12},function(i){return 1.05+(i%2)*.08});
+mk("m","m",[["आरव","Aarav"],["रोहन","Rohan"],["विक्रम","Vikram"],["अर्जुन","Arjun"],["कबीर","Kabir"],["राघव","Raghav"],["देव","Dev"],["यश","Yash"],["आदित्य","Aditya"],["करण","Karan"],["समीर","Sameer"],["निखिल","Nikhil"]],function(i){return .5+(i%4)*.06},function(i){return .92+(i%3)*.06});
+mk("c","f",[["परी","Pari"],["अन्वी","Anvi"],["मायरा","Myra"],["रिया","Riya"],["टिन्नी","Tinni"],["चिंकी","Chinki"]],function(i){return 1.8+(i%3)*.1},function(i){return 1.05+(i%2)*.08});
+mk("c","m",[["चिंटू","Chintu"],["बिट्टू","Bittu"],["गोलू","Golu"],["कान्हा","Kanha"],["मुन्ना","Munna"],["गुड्डू","Guddu"]],function(i){return 1.65+(i%3)*.1},function(i){return 1.05+(i%2)*.08});
 mk("o","f",[["दादी","Dadi"],["नानी","Nani"],["अम्मा","Amma"],["कमला","Kamla"],["सावित्री","Savitri"],["शांति","Shanti"],["लक्ष्मी","Lakshmi"]],function(i){return .82+(i%3)*.06},function(i){return .74+(i%3)*.04});
-mk("o","m",[["दादा","Dada"],["नाना","Nana"],["बाबूजी","Babuji"],["हरिहर","Harihar"],["मोहन","Mohan"],["शिवराम","Shivram"],["गोपाल","Gopal"]],function(i){return .55+(i%3)*.07},function(i){return .72+(i%3)*.04});
+mk("o","m",[["दादा","Dada"],["नाना","Nana"],["बाबूजी","Babuji"],["हरिहर","Harihar"],["मोहन","Mohan"],["शिवराम","Shivram"],["गोपाल","Gopal"]],function(i){return .5+(i%3)*.05},function(i){return .72+(i%3)*.04});
+var FV=["f1","f2","f3","f4","f5"],MV=["m1","m2","m3","m4","m5","m6","m7"],cnt={};
+PRE.forEach(function(pr){
+  var key=pr.g+pr.gen,n=cnt[key]=(cnt[key]===undefined?0:cnt[key]+1),F=pr.gen==="f";
+  if(pr.g==="f"){pr.v=FV[n%5];pr.p=52+(n%4)*6;pr.s=165+(n%3)*10}
+  else if(pr.g==="m"){pr.v=MV[n%7];pr.p=26+(n%4)*5;pr.s=160+(n%3)*10}
+  else if(pr.g==="c"){pr.v=F?FV[(n+1)%5]:MV[n%2];pr.p=F?88+(n%3)*4:78+(n%3)*4;pr.s=195+(n%3)*8}
+  else{pr.v=n%3===2?"croak":(F?"f4":MV[3+(n%3)]);pr.p=F?40+(n%3)*4:16+(n%3)*5;pr.s=118+(n%3)*8}
+});
 var FRE=/female|woman|girl|heera|kalpana|swara|neerja|lekha|veena|priya|aditi|zira|samantha|karen|sara|google/i;
 var MRE=/male|man|hemant|madhur|prabhat|ravi|rishi|rajiv|david|mark|daniel|aaditya|kabir|guy/i;
 function genderOf(v){if(FRE.test(v.name))return "f";if(MRE.test(v.name))return "m";return ""}
@@ -390,6 +427,63 @@ $("ttsPlay").onclick=function(){
 };
 $("ttsPause").onclick=function(){if(!synth)return;if(synth.paused)synth.resume();else synth.pause()};
 $("ttsStop").onclick=function(){if(synth)synth.cancel()};
+
+/* ---------- Robot voice (meSpeak) ---------- */
+var meP=null,rbUrl=null,rbBlob=null;
+function loadScript(u){return new Promise(function(res,rej){var sc=document.createElement("script");sc.src=u;sc.onload=res;sc.onerror=function(){sc.remove();rej(new Error("script"))};document.head.appendChild(sc)})}
+function loadME(){
+  if(meP)return meP;
+  var bases=["mespeak/","https://cdn.jsdelivr.net/npm/mespeak@2.0.2/"];
+  function next(i){
+    if(i>=bases.length)return Promise.reject(new Error("load"));
+    var b=bases[i];
+    window.module={exports:{}};window.exports=window.module.exports;
+    return loadScript(b+"mespeak.js").then(function(){
+      var m=window.meSpeak||(window.module&&window.module.exports);
+      if(!m||!m.loadConfig)throw new Error("api");
+      return new Promise(function(res,rej){m.loadConfig(b+"mespeak_config.json",function(ok){ok===false?rej(new Error("cfg")):res()})})
+        .then(function(){return new Promise(function(res,rej){m.loadVoice(b+"voices/en/en-us.json",function(ok){ok?res(m):rej(new Error("voice"))})})});
+    }).catch(function(){return next(i+1)});
+  }
+  meP=next(0).catch(function(e){meP=null;throw e});
+  return meP;
+}
+function buildRb(){
+  var sel=$("rbPreset"),g=$("rbGroup").value,old=sel.value;
+  sel.innerHTML="";
+  PRE.forEach(function(pr){
+    if(g!=="all"&&pr.g!==g)return;
+    var o=document.createElement("option");o.value=pr.id;
+    o.textContent=(pr.id+1)+". "+pr.en+" \u00b7 "+tr("g_"+pr.g)+(pr.g==="c"||pr.g==="o"?" "+(pr.gen==="f"?"\u2640":"\u2642"):"");
+    sel.appendChild(o);
+  });
+  if(old&&sel.querySelector('option[value="'+old+'"]'))sel.value=old;
+}
+$("rbGroup").onchange=buildRb;
+$("rbSpeed").oninput=function(){$("rbSpeedV").textContent=(+this.value).toFixed(1)};
+$("rbPitch").oninput=function(){$("rbPitchV").textContent=(+this.value>0?"+":"")+this.value};
+$("rbGen").onclick=function(){
+  var note=$("rbNote"),txt=$("rbText").value.trim();
+  note.className="note";
+  if(!txt){note.textContent=tr("rb_empty");note.className="note warn";return}
+  note.textContent=tr("rb_busy");
+  var pr=PRE[+$("rbPreset").value]||PRE[0];
+  loadME().then(function(m){
+    var buf=m.speak(txt,{variant:pr.v,pitch:Math.min(99,Math.max(0,pr.p+(+$("rbPitch").value))),speed:Math.round(pr.s*(+$("rbSpeed").value)),rawdata:true});
+    if(!buf||(buf.byteLength===0))throw new Error("empty");
+    rbBlob=new Blob([buf],{type:"audio/wav"});
+    if(rbUrl)URL.revokeObjectURL(rbUrl);
+    rbUrl=URL.createObjectURL(rbBlob);
+    var au=$("rbAudio");au.src=rbUrl;au.hidden=false;$("rbDl").hidden=false;
+    note.textContent=tr("rb_ok");
+  }).catch(function(e){
+    note.textContent=(e&&e.message==="empty")?tr("rb_err"):tr("rb_fail");note.className="note warn";
+  });
+};
+$("rbDl").onclick=function(){
+  if(!rbUrl)return;
+  var a=document.createElement("a");a.href=rbUrl;a.download="robot-voice.wav";document.body.appendChild(a);a.click();a.remove();
+};
 
 /* ---------- Background remover ---------- */
 var src=null,key=[255,255,255],orig=$("bgOrig"),octx=orig.getContext("2d",{willReadFrequently:true});
